@@ -1,0 +1,11 @@
+{
+  "name": "sample-free-visual",
+  "displayName": "Sample Free Visual",
+  "version": "1.0.0",
+  "tier": "free",
+  "pricing": "free",
+  "artifact": "sample-free-visual.pbiviz",
+  "releaseTagPattern": "sample-free-visual/vX.Y.Z",
+  "releaseTitlePattern": "sample-free-visual vX.Y.Z",
+  "notes": "Free visuals can keep their implementation open in this public repository."
+}

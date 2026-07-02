@@ -1,0 +1,24 @@
+{
+  "name": "@lipesouza-powerbi-visuals/sample-premium-visual",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample premium Power BI custom visual.",
+  "license": "MIT",
+  "scripts": {
+    "start": "pbiviz start",
+    "build": "pbiviz package --no-minify",
+    "package": "pbiviz package"
+  },
+  "dependencies": {
+    "powerbi-visuals-api": "5.11.0"
+  },
+  "devDependencies": {
+    "powerbi-visuals-tools": "7.1.0"
+  },
+  "metadata": {
+    "visualName": "sample-premium-visual",
+    "tier": "premium",
+    "artifact": "sample-premium-visual.pbiviz",
+    "tagPattern": "sample-premium-visual/vX.Y.Z"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "lipesouza-powerbi-visuals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo for free and premium Power BI Custom Visuals.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lipesouza12/lipesouza-powerbi-visuals.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/install-visuals.js",
+    "validate": "node scripts/validate.js",
+    "build:visual": "node scripts/build-visual.js",
+    "package:visual": "node scripts/package-visual.js",
+    "package:all": "node scripts/package-all.js",
+    "version:patch": "node scripts/version-visual.js patch",
+    "version:minor": "node scripts/version-visual.js minor",
+    "version:major": "node scripts/version-visual.js major"
+  }
+}

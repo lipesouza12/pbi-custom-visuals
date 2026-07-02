@@ -1,0 +1,11 @@
+{
+  "name": "sample-premium-visual",
+  "displayName": "Sample Premium Visual",
+  "version": "1.0.0",
+  "tier": "premium",
+  "pricing": "premium",
+  "artifact": "sample-premium-visual.pbiviz",
+  "releaseTagPattern": "sample-premium-visual/vX.Y.Z",
+  "releaseTitlePattern": "sample-premium-visual vX.Y.Z",
+  "notes": "Premium visuals can have public code, but commercial behavior must depend on licensing, feature flags, backend validation, or another control outside client-side source only."
+}

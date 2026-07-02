@@ -1,0 +1,24 @@
+{
+  "name": "@lipesouza-powerbi-visuals/sample-free-visual",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample free Power BI custom visual.",
+  "license": "MIT",
+  "scripts": {
+    "start": "pbiviz start",
+    "build": "pbiviz package --no-minify",
+    "package": "pbiviz package"
+  },
+  "dependencies": {
+    "powerbi-visuals-api": "~5.11.0"
+  },
+  "devDependencies": {
+    "powerbi-visuals-tools": "7.1.0"
+  },
+  "metadata": {
+    "visualName": "sample-free-visual",
+    "tier": "free",
+    "artifact": "sample-free-visual.pbiviz",
+    "tagPattern": "sample-free-visual/vX.Y.Z"
+  }
+}

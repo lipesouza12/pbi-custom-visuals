@@ -1,0 +1,134 @@
+name: Release Visual
+
+on:
+  workflow_dispatch:
+    inputs:
+      visual_name:
+        description: "Visual folder name, for example sample-free-visual"
+        required: true
+        type: string
+      version:
+        description: "Semantic version, for example 1.0.0"
+        required: true
+        type: string
+  push:
+    tags:
+      - "**/v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release one visual
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release inputs
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            visual_name="${{ inputs.visual_name }}"
+            version="${{ inputs.version }}"
+            version="${version#v}"
+            tag="${visual_name}/v${version}"
+          else
+            tag="${GITHUB_REF_NAME}"
+            if [[ ! "${tag}" =~ ^[^/]+/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "Invalid tag format: ${tag}" >&2
+              exit 1
+            fi
+            visual_name="${tag%%/v*}"
+            version="${tag##*/v}"
+          fi
+
+          if [[ ! "${visual_name}" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "Invalid visual name: ${visual_name}" >&2
+            exit 1
+          fi
+
+          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid Semantic Versioning value: ${version}" >&2
+            exit 1
+          fi
+
+          echo "visual_name=${visual_name}" >> "${GITHUB_OUTPUT}"
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
+          echo "release_name=${visual_name} v${version}" >> "${GITHUB_OUTPUT}"
+          echo "artifact=packages/local/${visual_name}.pbiviz" >> "${GITHUB_OUTPUT}"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            visuals/free/*/package-lock.json
+            visuals/premium/*/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install visual dependencies
+        run: npm run setup
+
+      - name: Validate repository
+        run: npm run validate
+
+      - name: Validate tag version
+        env:
+          VISUAL_NAME: ${{ steps.release.outputs.visual_name }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          node - <<'NODE'
+          const { findVisual } = require("./scripts/visual-utils");
+          const visual = findVisual(process.env.VISUAL_NAME);
+          if (visual.version !== process.env.VERSION) {
+            console.error(`${visual.name} version ${visual.version} does not match release version ${process.env.VERSION}.`);
+            process.exit(1);
+          }
+          NODE
+
+      - name: Package visual
+        run: npm run package:visual -- ${{ steps.release.outputs.visual_name }}
+
+      - name: Verify package exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "${{ steps.release.outputs.artifact }}"
+
+      - name: Write release notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "# ${{ steps.release.outputs.release_name }}"
+            echo
+            echo "Visual: \`${{ steps.release.outputs.visual_name }}\`"
+            echo "Version: \`${{ steps.release.outputs.version }}\`"
+            echo "Artifact: \`${{ steps.release.outputs.visual_name }}.pbiviz\`"
+            echo
+            echo "This release contains only the package for \`${{ steps.release.outputs.visual_name }}\`."
+          } > release-notes.md
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "${{ steps.release.outputs.tag }}" \
+            "${{ steps.release.outputs.artifact }}" \
+            --title "${{ steps.release.outputs.release_name }}" \
+            --notes-file release-notes.md

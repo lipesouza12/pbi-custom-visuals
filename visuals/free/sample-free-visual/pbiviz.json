@@ -1,0 +1,25 @@
+{
+  "visual": {
+    "name": "sampleFreeVisual",
+    "displayName": "Sample Free Visual",
+    "guid": "sampleFreeVisualF00120260702",
+    "visualClassName": "Visual",
+    "version": "1.0.0.0",
+    "description": "Free sample Power BI custom visual.",
+    "supportUrl": "https://github.com/lipesouza12/lipesouza-powerbi-visuals/issues",
+    "gitHubUrl": "https://github.com/lipesouza12/lipesouza-powerbi-visuals"
+  },
+  "apiVersion": "5.11.0",
+  "author": {
+    "name": "Felipe Souza",
+    "email": "lipesouza12@users.noreply.github.com"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": [],
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": []
+}
