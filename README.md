@@ -66,3 +66,5 @@ Start with:
 - [Creating A New Visual](docs/creating-a-new-visual.md)
 - [Release Process](docs/release-process.md)
 - [Premium Visuals](docs/premium-visuals.md)
+- [GitHub Configuration](docs/github-configuration.md)
+- [Security Policy](SECURITY.md)

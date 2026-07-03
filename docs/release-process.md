@@ -58,3 +58,15 @@ The release workflow validates the project, packages the visual named in the tag
 - If the `.pbiviz` file is missing, the workflow fails.
 - If the tag version does not match the visual version, the workflow fails.
 - A release must attach only the package for the visual in the tag.
+
+## Microsoft Store preparation
+
+Use the `Microsoft Store Prep` GitHub Actions workflow after release validation. It prepares one visual for Partner Center manual upload and can optionally validate Microsoft Partner Center OAuth credentials without submitting.
+
+Required GitHub environment:
+
+```text
+microsoft-partner-center
+```
+
+Required setup is documented in [GitHub Configuration](github-configuration.md).

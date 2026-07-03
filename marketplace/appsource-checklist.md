@@ -35,3 +35,5 @@ Use this checklist before preparing a Power BI visual submission. Final submissi
 - No generated local `.pbiviz` files committed.
 - No `node_modules`, `dist`, `tmp`, `.env`, or virtual environments committed.
 - Premium licensing model documented when applicable.
+- GitHub `microsoft-partner-center` environment variables configured.
+- Partner Center client secret stored only as a GitHub environment secret.

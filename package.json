@@ -14,9 +14,11 @@
   "scripts": {
     "setup": "node scripts/install-visuals.js",
     "validate": "node scripts/validate.js",
+    "security:audit": "node scripts/security-audit.js",
     "build:visual": "node scripts/build-visual.js",
     "package:visual": "node scripts/package-visual.js",
     "package:all": "node scripts/package-all.js",
+    "store:prepare": "node scripts/prepare-store-submission.js",
     "version:patch": "node scripts/version-visual.js patch",
     "version:minor": "node scripts/version-visual.js minor",
     "version:major": "node scripts/version-visual.js major"

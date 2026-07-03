@@ -29,6 +29,7 @@ tmp/
 webpack.statistics*.html
 packages/local/*
 !packages/local/.gitkeep
+packages/submission/
 
 # Logs and caches
 *.log

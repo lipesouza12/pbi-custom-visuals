@@ -187,6 +187,9 @@ function validateRepositoryShape() {
     "scripts/install-visuals.js",
     "scripts/package-visual.js",
     "scripts/package-all.js",
+    "scripts/security-audit.js",
+    "scripts/prepare-store-submission.js",
+    "scripts/configure-github-repository.ps1",
     "scripts/version-visual.js",
     "scripts/validate.js",
     "docs/getting-started.md",
@@ -194,12 +197,20 @@ function validateRepositoryShape() {
     "docs/creating-a-new-visual.md",
     "docs/release-process.md",
     "docs/premium-visuals.md",
+    "docs/github-configuration.md",
+    "docs/legal/privacy-policy.md",
+    "docs/legal/terms-of-use.md",
+    "SECURITY.md",
     "marketplace/appsource-checklist.md",
     "marketplace/certification-checklist.md",
     "marketplace/licensing-notes.md",
+    "marketplace/partner-center-submission.md",
     ".github/workflows/validate.yml",
     ".github/workflows/build.yml",
-    ".github/workflows/release-visual.yml"
+    ".github/workflows/release-visual.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/microsoft-store-prep.yml",
+    ".github/dependabot.yml"
   ];
 
   for (const filePath of requiredFiles) {
