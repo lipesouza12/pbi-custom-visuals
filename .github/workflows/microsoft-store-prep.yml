@@ -68,7 +68,7 @@ jobs:
         run: npm run store:prepare -- "$VISUAL_NAME" "$VERSION"
 
       - name: Upload Microsoft submission artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: microsoft-store-${{ inputs.visual_name }}-v${{ inputs.version }}
           path: packages/submission/${{ inputs.visual_name }}/v${{ inputs.version }}/
