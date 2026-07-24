@@ -10,7 +10,7 @@
     "package": "pbiviz package"
   },
   "dependencies": {
-    "powerbi-visuals-api": "5.11.0"
+    "powerbi-visuals-api": "5.11.1"
   },
   "devDependencies": {
     "powerbi-visuals-tools": "7.1.0"
